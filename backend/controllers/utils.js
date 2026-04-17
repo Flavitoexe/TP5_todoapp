@@ -27,5 +27,29 @@ const readInFile = (dataFile) => {
     return fileData
 }
 
+const strToObject = (dataFile) => {
 
-module.exports = {writeInFile, readInFile}
+    const data = readInFile(dataFile)
+    const tasksList = JSON.parse(data)
+    return tasksList
+}
+
+const formatDate = (time) => {
+
+    const date = new Date(time)
+
+    const pad = (n) => n.toString().padStart(2, '0')
+
+    const hours = pad(date.getHours())
+    const minutes = pad(date.getMinutes())
+    const seconds = pad(date.getSeconds())
+    
+    const day = pad(date.getDate())
+    const month = pad(date.getMonth() + 1)
+    const year = date.getFullYear()
+
+    return `${hours}:${minutes}:${seconds} ${day}/${month}/${year}`
+
+}
+
+module.exports = {writeInFile, readInFile, strToObject, formatDate}

@@ -1,30 +1,11 @@
-const tasksList = require('../data.json')
 const utils = require('./utils')
 const fs = require('fs')
 
-
-let todos = [
-    {
-        "id": 0,
-        "task": "test task",
-        "done": false,
-        "desc": "Ceci est une task test pour voir si ca marche"
-    },
-    {
-        "id": 1,
-        "task": "test task 2",
-        "done": false,
-        "desc": "Ouai voila"
-    }
-]
 const dataFile = "./data.json"
-let tasksNb = 2
 
 const getAllTasks = (req, res) => {
     console.log("entrée dans controller.getalltask")
-    const data = utils.readInFile(dataFile)
-    const tasksList = JSON.parse(data)
-    // let currentTodos = JSON.parse(dataFile)
+    const tasksList = utils.strToObject(dataFile)
 
     res.json({
         status: 200,
@@ -61,19 +42,12 @@ const addTask = (req, res) => {
     const fileData = utils.readInFile(dataFile)
 
     let currentTodos = JSON.parse(fileData)
-    console.log('currentTodos from controllers.addTask : ', currentTodos)
 
-    
-    req.body.id = currentTodos.length
-    // console.log('req.body : ', req.body)
+    req.body.id = Date.now()
+    req.body.date = utils.formatDate(Date.now())
 
-    // console.log('currenttodos length from controllers.addTask before push: ', currentTodos.length)
     currentTodos.push(req.body)
-    tasksNb = currentTodos.length
-    // console.log('currenttodos length from controllers.addTask after push: ', currentTodos.length)
 
-
-    console.log('currentTodos after push : ', currentTodos)
     const error = utils.writeInFile(dataFile, currentTodos)
     if (error) {
         res.status(500).json({
@@ -90,12 +64,32 @@ const addTask = (req, res) => {
 }
 
 const deleteTask = (req, res) => {
+    console.log('Entrée dans controllers.deleteTask : ')
 
-    // req contient un id (pour l'instant)
-    const task = data.find( task => task.id === req )
-    todos.splice(todos.indexOf(task), 1)
+    const idToDelete = parseInt(req.params.id)
+    if (idToDelete === -1 || idToDelete === undefined) {
+        res.status(500).json({
+            status: 500,
+            message: 'Error with id'
+        })
+        return
+    }
+    console.log(idToDelete)
 
-    const error = utils.writeInFile(dataFile, todos)
+    const currentTodos = utils.strToObject(dataFile)
+    const task = currentTodos.find( task => task.id === idToDelete )
+    if (task === undefined) {
+        res.status(404).json({
+            status: 404,
+            message: 'Task not found'
+        })
+        return
+    }
+
+    currentTodos.splice(currentTodos.indexOf(task), 1)
+    console.log(currentTodos)
+
+    const error = utils.writeInFile(dataFile, currentTodos)
     if (error) {
         res.status(500).json({
             status: 500,
@@ -110,7 +104,9 @@ const deleteTask = (req, res) => {
 }
 
 const updateTask = (req, res) => {
+    console.log('Entrée dans controllers.updatetask : ')
 
+    const idToUpdate = parseInt(req.params.id)
 }
 
 

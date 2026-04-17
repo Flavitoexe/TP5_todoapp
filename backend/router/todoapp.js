@@ -5,8 +5,8 @@ const controllers = require('../controllers/todoapp')
 router.get('/getAllTasks', controllers.getAllTasks)
 // router.get('/getTask/:id', controllers.getTaskById)
 router.post('/addTask', controllers.addTask)
-router.delete('/deleteTask', controllers.deleteTask)
-router.put('/updateTask', controllers.updateTask)
+router.delete('/deleteTask/:id', controllers.deleteTask)
+router.put('/updateTask/:id', controllers.updateTask)
 
 router.post('/test', (req, res) => {
     console.log("Test body :", req.body);

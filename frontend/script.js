@@ -9,7 +9,7 @@ async function getAllTasks() {
 
     try {
         const response = await fetch(urlApi + 'getAllTasks')
-        if (!response.ok) { throw new Error(`Response status : ${response.status}`) }
+        if (!response.ok) { throw new Error(`Error : getAllTasks. Response status : ${response.status}`) }
 
         const data = await response.json()
 
@@ -35,7 +35,8 @@ async function addTask() {
         id: -1,
         task: newName.value,
         done: false,
-        desc: newDesc.value
+        desc: newDesc.value,
+        date: ''
     }
 
     try {
@@ -53,15 +54,40 @@ async function addTask() {
 
             await displayAllTasks()
         } else {
-            throw new Error(`Response status : ${response.status}`)
+            throw new Error(`Error : addTask. Response status : ${response.status}`)
         }
-        // const data = await response.json()
-        // return data
 
     } catch (error) {
         console.error(error)
         return
     }
+
+}
+
+async function deleteTask(id) {
+
+    if (!confirm("Supprimer cette tâche ?")) return
+
+    try {
+        
+        const response = await fetch(`${urlApi}deleteTask/${id}`, {
+            method: 'DELETE'
+        })
+        if (response.ok) {
+            await response.json()
+
+            await displayAllTasks()
+        } else {
+            throw new Error(`Error : deleteTask. Response status : ${response.status}`)
+        }
+
+    } catch (error) {
+        console.error(error)
+        return
+    }
+}
+
+async function updateTask(id) {
 
 }
 
@@ -113,10 +139,9 @@ async function displayAllTasks() {
 
 
     for(let i = 0; i < tasks.length; i++) {
-        // console.log('date : ', tasks[i].date)
         console.log(`task number ${i} : `, tasks[i])
         taskList.innerHTML += `
-            <div class="task">
+            <div class="task" id='${tasks[i].id}'>
                 <div class="left-task">
                     <h3>${tasks[i].task}</h3>
                     <div class="checkbox">
@@ -126,7 +151,7 @@ async function displayAllTasks() {
                 </div>
                 <div class="right-task">
                     <button class="update-task">Mettre à jour</button>
-                    <button class="delete-task">Supprimer</button>
+                    <button class="delete-task" onclick="deleteTask(${tasks[i].id})">Supprimer</button>
                 </div>
             </div>
         `
