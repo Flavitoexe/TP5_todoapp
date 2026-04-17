@@ -15,26 +15,35 @@ const getAllTasks = (req, res) => {
     })
 }
 
-// const getTaskById = (req, res) => {
+const getTaskById = (req, res) => {
 
-//     const id = parseInt(req.params.id)
-//     const tasks = data
-//     const task = tasks.find( task => task.id === id )
+    const id = parseInt(req.params.id)
+    if (id === -1 || id === undefined) {
+        res.status(500).json({
+            status: 500,
+            message: 'Error with id'
+        })
+        return
+    }
 
-//     if (!task) {
-//         res.status(404).json({
-//             status: 404,
-//             message: "Task not found"
-//         })
-//     } else {
-//         res.status(200).json({
-//             status: 200,
-//             message: "Task found",
-//             task
-//         })
-//     }
+    const currentTodos = utils.strToObject(dataFile)
+    const task = currentTodos.find( task => task.id === id )
+    console.log(task)
+    if (!task || task === undefined) {
+        res.status(404).json({
+            status: 404,
+            message: 'Task not found'
+        })
+        return
+    } else {
+        res.status(200).json({
+            status: 200,
+            message: "Task found",
+            task
+        })
+    }
 
-// }
+}
 
 const addTask = (req, res) => {
     console.log('entrée dans controller.addtask')
@@ -74,7 +83,6 @@ const deleteTask = (req, res) => {
         })
         return
     }
-    console.log(idToDelete)
 
     const currentTodos = utils.strToObject(dataFile)
     const task = currentTodos.find( task => task.id === idToDelete )
@@ -106,10 +114,8 @@ const deleteTask = (req, res) => {
 const updateTask = (req, res) => {
     console.log('Entrée dans controllers.updatetask : ')
 
-    const idToUpdate = parseInt(req.params.id)
 }
 
 
 
-module.exports = {getAllTasks, addTask, deleteTask, updateTask}
-// module.exports = {getAllTasks, getTaskById, addTask, deleteTask, updateTask}
+module.exports = {getAllTasks, getTaskById, addTask, deleteTask, updateTask}

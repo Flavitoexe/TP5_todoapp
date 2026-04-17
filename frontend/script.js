@@ -21,6 +21,23 @@ async function getAllTasks() {
     }
 }
 
+async function getTaskById(id) {
+
+    try {
+        const response = await fetch(`${urlApi}getTaskById/${id}`)
+        if (!response.ok) { throw new Error(`Error : getTaskById. Response status : ${response.status}`) }
+
+        const data = await response.json()
+        console.log('task by id : ', data)
+
+        return data
+
+    } catch (error) {
+        console.error(error.message)
+        return
+    }
+}
+
 async function addTask() {
 
     const newName = document.getElementById('task-name')
@@ -89,6 +106,19 @@ async function deleteTask(id) {
 
 async function updateTask(id) {
 
+    // const data = document.getElementById('data')
+
+    try {
+        
+        const response = fetch(`${urlApi}updateTask/${id}`, {
+            method: 'PUT',
+            body: JSON.stringify()
+        })
+
+    } catch (error) {
+        console.error(error)
+        return
+    }
 }
 
 const add = document.querySelector('.add-task')
@@ -150,7 +180,7 @@ async function displayAllTasks() {
                     </div>
                 </div>
                 <div class="right-task">
-                    <button class="update-task">Mettre à jour</button>
+                    <button class="update-task" onclick="updateTask(${tasks[i].id})">Mettre à jour</button>
                     <button class="delete-task" onclick="deleteTask(${tasks[i].id})">Supprimer</button>
                 </div>
             </div>
