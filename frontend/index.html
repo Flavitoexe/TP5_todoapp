@@ -7,36 +7,53 @@
     <title>Todo App</title>
 </head>
 <body>
-    <header>
-        <h2>ToDo App</h2>
-    </header>
+    <!-- <div id="overlay" class="hidden"> -->
+        <header>
+            <h2>ToDo App</h2>
+        </header>
 
-    <main>
-        <h1>Bonjour ! Voici vos tâches prévues : </h1>
-        <div id="task-list">
+        <main id="main">
+            <h1>Bonjour ! Voici vos tâches prévues : </h1>
+            <div id="task-list">
 
-            <div class="task">
-                <div class="left-task">
-                    <h3>Nom de la tâche</h3>
-                    <div class="checkbox">
-                        <input type="checkbox" id="done" name="done"/>
-                        <label for="done">Effectuée</label>
+                <!-- <div class="task">
+                    <div class="left-task">
+                        <h3>Nom de la tâche</h3>
+                        <div class="checkbox">
+                            <input type="checkbox" id="done" name="done"/>
+                            <label for="done">Effectuée</label>
+                        </div>
+                    </div>
+                    <div class="right-task">
+                        <button class="update-task">Mettre à jour</button>
+                        <button class="delete-task">Supprimer</button>
                     </div>
                 </div>
-                <div class="right-task">
-                    <button class="update-task">Mettre à jour</button>
-                    <button class="delete-task">Supprimer</button>
-                </div>
+
+                <div class="task">
+                    <div class="left-task">
+                        <h3>Nom de la tâche 2 test</h3>
+                        <div class="checkbox">
+                            <input type="checkbox" id="done" name="done"/>
+                            <label for="done">Effectuée</label>
+                        </div>
+                    </div>
+                    <div class="right-task">
+                        <button class="update-task">Mettre à jour</button>
+                        <button class="delete-task">Supprimer</button>
+                    </div>
+                </div> -->
+
             </div>
 
-        </div>
-
-        <div class="add-task-container">
-            <p>Envie d'ajouter une tâche ?</p>
-            <button class="add-task">+</button>
-        </div>
-        
-    </main>
+            <div class="add-task-container">
+                <p>Envie d'ajouter une tâche ?</p>
+                <div class="add-task">+</div>
+            </div>
+            
+        </main>
+    <!-- </div> -->
+    
     <script src="./script.js"></script>
 </body>
 </html>

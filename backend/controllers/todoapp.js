@@ -1,5 +1,7 @@
 const tasksList = require('../data.json')
 const utils = require('./utils')
+const fs = require('fs')
+
 
 let todos = [
     {
@@ -15,47 +17,64 @@ let todos = [
         "desc": "Ouai voila"
     }
 ]
-const dataFile = "../data.json"
+const dataFile = "./data.json"
+let tasksNb = 2
 
 const getAllTasks = (req, res) => {
-    // res.send(data)
+    console.log("entrée dans controller.getalltask")
+    const data = utils.readInFile(dataFile)
+    const tasksList = JSON.parse(data)
+    // let currentTodos = JSON.parse(dataFile)
+
     res.json({
         status: 200,
         message: "Tasks found",
-        tasksNb: todos.length,
+        tasksNb: tasksList.length,
         tasksList
     })
 }
 
-const getTaskById = (req, res) => {
+// const getTaskById = (req, res) => {
 
-    const id = parseInt(req.params.id)
-    const tasks = tasksList
-    const task = tasks.find( task => task.id === id )
+//     const id = parseInt(req.params.id)
+//     const tasks = data
+//     const task = tasks.find( task => task.id === id )
 
-    if (!task) {
-        res.status(404).json({
-            status: 404,
-            message: "Task not found"
-        })
-    } else {
-        res.status(200).json({
-            status: 200,
-            message: "Task found",
-            task
-        })
-    }
+//     if (!task) {
+//         res.status(404).json({
+//             status: 404,
+//             message: "Task not found"
+//         })
+//     } else {
+//         res.status(200).json({
+//             status: 200,
+//             message: "Task found",
+//             task
+//         })
+//     }
 
-}
+// }
 
 const addTask = (req, res) => {
+    console.log('entrée dans controller.addtask')
 
-    // req = nouvel objet envoyé par l'user
-    // res = message, status, ce qui est renvoyé en json
-    req.id = todos.length - 1
-    todos.push(req)
+    const fileData = utils.readInFile(dataFile)
 
-    const error = utils.writeInFile(dataFile, todos)
+    let currentTodos = JSON.parse(fileData)
+    console.log('currentTodos from controllers.addTask : ', currentTodos)
+
+    
+    req.body.id = currentTodos.length
+    // console.log('req.body : ', req.body)
+
+    // console.log('currenttodos length from controllers.addTask before push: ', currentTodos.length)
+    currentTodos.push(req.body)
+    tasksNb = currentTodos.length
+    // console.log('currenttodos length from controllers.addTask after push: ', currentTodos.length)
+
+
+    console.log('currentTodos after push : ', currentTodos)
+    const error = utils.writeInFile(dataFile, currentTodos)
     if (error) {
         res.status(500).json({
             status: 500,
@@ -96,4 +115,5 @@ const updateTask = (req, res) => {
 
 
 
-module.exports = {getAllTasks, getTaskById, addTask, deleteTask, updateTask}
+module.exports = {getAllTasks, addTask, deleteTask, updateTask}
+// module.exports = {getAllTasks, getTaskById, addTask, deleteTask, updateTask}

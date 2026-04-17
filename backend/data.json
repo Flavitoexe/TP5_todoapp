@@ -1,16 +1,14 @@
-{
-    "tasks": [
-        {
-            "id": 0,
-            "task": "test task",
-            "done": false,
-            "desc": "Ceci est une task test pour voir si ca marche"
-        },
-        {
-            "id": 1,
-            "task": "test task 2",
-            "done": false,
-            "desc": "Ouai voila"
-        }
-    ]
-}
+[
+    {
+        "id": 0,
+        "task": "test task",
+        "done": false,
+        "desc": "Ceci est une task test pour voir si ca marche"
+    },
+    {
+        "id": 1,
+        "task": "test task 2",
+        "done": false,
+        "desc": "Ceci est une task test 2 pour voir si ca marche"
+    }
+]

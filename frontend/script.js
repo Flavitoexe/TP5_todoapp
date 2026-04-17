@@ -12,9 +12,6 @@ async function getAllTasks() {
         if (!response.ok) { throw new Error(`Response status : ${response.status}`) }
 
         const data = await response.json()
-        console.log('data :',data)
-        console.log('data.tasks :',data.tasks)
-        console.log('data.taskNb :',data.tasksNb)
 
         return data
 
@@ -24,21 +21,104 @@ async function getAllTasks() {
     }
 }
 
-function displayAllTasks() {
+async function addTask() {
 
-    const data = getAllTasks()
+    const newName = document.getElementById('task-name')
+    const newDesc = document.getElementById('task-desc')
 
+    if (newName.value.trim() === '') {
+        alert('Le nom de la tâche ne peut pas être vide')
+        return
+    }
+
+    const newTask = {
+        id: -1,
+        task: newName.value,
+        done: false,
+        desc: newDesc.value
+    }
+
+    try {
+        
+        // const newDate = new Date()
+        const response = await fetch(urlApi + 'addTask', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(newTask)
+        })
+        if (response.ok) {
+            await response.json()
+
+            document.getElementById('active-menu').remove()
+
+            await displayAllTasks()
+        } else {
+            throw new Error(`Response status : ${response.status}`)
+        }
+        // const data = await response.json()
+        // return data
+
+    } catch (error) {
+        console.error(error)
+        return
+    }
+
+}
+
+const add = document.querySelector('.add-task')
+add.addEventListener('click', () => {
+    displayAddTaskMenu()
+})
+
+
+function displayAddTaskMenu() {
+
+    let addTaskMenu = document.createElement('div')
+    addTaskMenu.id = 'active-menu'
+    addTaskMenu.innerHTML = `
+        <div class="add-task-menu">
+            <h3>Ajout d'une tâche</h3>
+
+            <form action="" method="POST" id="add-task-form">
+                <div class="add-task-labels">
+                    <label for="task-name">Nom de la tâche : </label>
+                    <input type="text" name="task-name" class="add-task-inputs" id="task-name" required>
+                </div>
+
+                <div class="add-task-labels">
+                    <label for="task-desc">Description de la tâche : </label>
+                    <input type="text" name="task-desc" class="add-task-inputs" id="task-desc">
+                </div>
+
+                <input type="submit" value="Ajouter">
+
+            </form>
+        </div>
+    `
+
+    document.getElementById('main').appendChild(addTaskMenu)
+
+    document.getElementById('add-task-form').addEventListener('submit', (event) => {
+        event.preventDefault()
+        addTask()
+    })
+}
+
+
+async function displayAllTasks() {
+
+    const data = await getAllTasks()
     const tasks = data.tasksList
-    const nbTasks = data.tasksNb
+    taskList.innerHTML = ''
 
-    console.log('tasks :',tasks)
-    console.log('tasksNb:',tasksNb)
 
-    for(let i = 0; i < nbTasks; i++) {
-        taskList.innerHTML =+ `
+    for(let i = 0; i < tasks.length; i++) {
+        // console.log('date : ', tasks[i].date)
+        console.log(`task number ${i} : `, tasks[i])
+        taskList.innerHTML += `
             <div class="task">
                 <div class="left-task">
-                    <h3>${tasks[i].name}</h3>
+                    <h3>${tasks[i].task}</h3>
                     <div class="checkbox">
                         <input type="checkbox" id="done" name="done"/>
                         <label for="done">Effectuée</label>
@@ -53,7 +133,6 @@ function displayAllTasks() {
     }
 
 }
-
 
 
 

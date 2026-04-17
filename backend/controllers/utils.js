@@ -4,7 +4,7 @@ const writeInFile = (dataFile, content) => {
 
     const jsonContent = JSON.stringify(content)
 
-    fs.writeFile(dataFile, jsonContent, 'utf-8', (error) => {
+    fs.writeFileSync(dataFile, jsonContent, 'utf-8', (error) => {
         if (error) {
             console.error('Error writing in file : ', error)
             return error
@@ -14,4 +14,18 @@ const writeInFile = (dataFile, content) => {
 
 }
 
-module.exports = {writeInFile}
+const readInFile = (dataFile) => {
+
+    const fileData = fs.readFileSync(dataFile, 'utf-8', (error, data) => {
+        if (error) { 
+            console.error('Error reading file (controllers.addTask)', error)
+        } else {
+            return data
+        }
+    })
+
+    return fileData
+}
+
+
+module.exports = {writeInFile, readInFile}

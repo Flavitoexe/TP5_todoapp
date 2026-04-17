@@ -5,6 +5,7 @@ const port = 3000
 
 const cors = require('cors')
 app.use(cors({origin: '*'}))
+app.use(express.json())
 
 const router = require('./router/todoapp')
 app.use(router)

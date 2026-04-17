@@ -41,11 +41,7 @@ main {
     display: flex;
     flex-direction: column;
     justify-content: space-around;
-}
-
-.checkbox {
-    position: relative;
-    right: 20%;
+    align-items: flex-start;
 }
 
 .right-task {
@@ -94,4 +90,53 @@ main {
     cursor: pointer;
 
     padding: 6px 10px;
+}
+
+/* #overlay {
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 10;
+}
+
+.hidden {
+    display: none;
+} */
+
+.add-task-menu {
+    position: absolute;
+    padding: 20px;
+    
+    z-index: 20;
+    top: 50%;
+    left: 50%;
+    height: 50vh;
+    width: 50vw;
+    transform: translate(-50%, -50%);
+
+    background-color: antiquewhite;
+    border: 2px solid black;
+    border-radius: 10px;
+    box-shadow: 10px 10px 0px rgba(0,0,0,0.5); 
+}
+
+.add-task-menu h3 {
+    margin: 20px;
+}
+
+#add-task-form {
+    display: flex;
+    flex-direction: column;
+
+    margin: 20px;
+}
+
+.add-task-labels {
+    margin: 10px;
+}
+
+.add-task-inputs {
+    border: none;
+    border-radius: 10px;
+
+    padding: 5px;
+    width: 25%;
 }
