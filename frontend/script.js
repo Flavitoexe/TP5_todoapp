@@ -28,7 +28,6 @@ async function getTaskById(id) {
         if (!response.ok) { throw new Error(`Error : getTaskById. Response status : ${response.status}`) }
 
         const data = await response.json()
-        console.log('task by id : ', data)
 
         return data
 
@@ -65,7 +64,7 @@ async function addTask() {
             body: JSON.stringify(newTask)
         })
         if (response.ok) {
-            await response.json()
+            const data = await response.json()
 
             document.getElementById('active-menu').remove()
 
@@ -107,13 +106,47 @@ async function deleteTask(id) {
 async function updateTask(id) {
 
     // const data = document.getElementById('data')
+    // Recuperer les données à modifier
+    const newName = document.getElementById('task-name').value
+    const newDesc = document.getElementById('task-desc').value
+
+    if (!newName && !newDesc) return
+
+    const task = getTaskById(id)
+
+    if (!task) {
+        console.error(`Error getting task with id: ${id}`)
+        return
+    }
+
+    if (!newName) newName = task.task
+    if (!newDesc) newDesc = task.desc
+
+    const newVariables = {
+        id: id,
+        newName: newName,
+        newDesc: newDesc
+    }
 
     try {
         
         const response = fetch(`${urlApi}updateTask/${id}`, {
             method: 'PUT',
-            body: JSON.stringify()
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(newVariables)
         })
+
+        if (response.ok) {
+            const data = await response.json()
+
+            console.log('truc a suppcupdatetask',document.querySelector('.single-task'))
+            document.querySelector('.single-task').remove()
+
+            await displayAllTasks()
+            return data
+        } else {
+            throw new Error(`Error : updateTask. Response status : ${response.status}`)
+        }
 
     } catch (error) {
         console.error(error)
@@ -146,7 +179,7 @@ function displayAddTaskMenu() {
                     <input type="text" name="task-desc" class="add-task-inputs" id="task-desc">
                 </div>
 
-                <input type="submit" value="Ajouter">
+                <input class='submit-btn' type="submit" value="Ajouter">
 
             </form>
         </div>
@@ -173,20 +206,82 @@ async function displayAllTasks() {
         taskList.innerHTML += `
             <div class="task" id='${tasks[i].id}'>
                 <div class="left-task">
-                    <h3>${tasks[i].task}</h3>
+                    <h3 onclick='displayTaskById(${tasks[i].id})'>${tasks[i].task}</h3>
                     <div class="checkbox">
-                        <input type="checkbox" id="done" name="done"/>
-                        <label for="done">Effectuée</label>
+                        <input type="checkbox" id="done-${tasks[i].id}" name="done-${tasks[i].id}"/>
+                        <label for="done-${tasks[i].id}">Effectuée</label>
                     </div>
                 </div>
                 <div class="right-task">
-                    <button class="update-task" onclick="updateTask(${tasks[i].id})">Mettre à jour</button>
-                    <button class="delete-task" onclick="deleteTask(${tasks[i].id})">Supprimer</button>
+                    <button class="update-task task-btn" onclick="updateTask(${tasks[i].id})">Mettre à jour</button>
+                    <button class="delete-task task-btn" onclick="deleteTask(${tasks[i].id})">Supprimer</button>
                 </div>
             </div>
         `
     }
 
+}
+
+async function displayTaskById(id) {
+
+    const taskData = await getTaskById(id)
+    const task = taskData.task
+    console.log(task)
+
+    let singleTask = document.createElement('div')
+    singleTask.id = `task-${id}`
+    singleTask.innerHTML = `
+        <div class='single-task'>
+            <div class='upper-single-task'>
+                <h2>${task.task}</h2>
+                <p class='date'>${task.date}</p>
+            </div>
+
+            <p>${task.desc}</p>
+
+            <div class='lower-single-task'>
+                <button class='single-task-btn' onclick='displayUpdateTask(${task.id})'>Modifier</button>
+            </div>
+
+        </div>
+    `
+
+    document.getElementById('main').append(singleTask)
+    window.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            event.preventDefault()
+            singleTask.remove()
+        }
+    })
+
+}
+
+async function displayUpdateTask(id) {
+
+    let data = await getTaskById(id)
+    let task = data.task
+    console.log('task passée en param :', task)
+    let singleTask = document.querySelector('.single-task')
+    // let singleTask = document.getElementById(`task-${task.id}`)
+    console.log('task récupérée',singleTask)
+    singleTask.innerHTML = `
+        <div class='single-task'>
+            <form action="" method="PUT" id="update-task-form">
+                <div class="add-task-labels">
+                    <input type="text" name="task-name" class="add-task-inputs" id="task-name" placeholder='${task.task}' required>
+                    <input type="text" name="task-desc" class="add-task-inputs" id="task-desc" placeholder='${task.desc}'>
+                </div>
+                <input class='submit-btn' type="submit" value="Modifier">
+
+            </form>
+
+        </div>
+    `
+
+    document.getElementById('update-task-form').addEventListener('submit', (event) => {
+        event.preventDefault()
+        updateTask(task.id)
+    })
 }
 
 

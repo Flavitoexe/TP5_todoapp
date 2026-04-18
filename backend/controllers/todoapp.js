@@ -114,6 +114,55 @@ const deleteTask = (req, res) => {
 const updateTask = (req, res) => {
     console.log('Entrée dans controllers.updatetask : ')
 
+    const idToUpdate = parseInt(req.params.id)
+    if (idToUpdate === -1 || idToUpdate === undefined) {
+        res.status(500).json({
+            status: 500,
+            message: 'Error with id'
+        })
+        return
+    }
+
+    const currentTodos = utils.strToObject(dataFile)
+    const task = currentTodos.find( task => task.id === idToUpdate )
+    if (task === undefined) {
+        res.status(404).json({
+            status: 404,
+            message: 'Task not found'
+        })
+        return
+    }
+
+    const newVariables = req.body
+    console.log("Données reçues du Front :", newVariables);
+
+    // const fileData = utils.readInFile(dataFile)
+
+    // let currentTodos = JSON.parse(fileData)
+
+    let updatedTask = currentTodos.find( task => task.id === req.body.id)
+    console.log('updatedtask avant changment : ', updatedTask)
+
+    updatedTask.task = newVariables.newName
+    updatedTask.desc = newVariables.newDesc
+    updatedTask.date = utils.formatDate(Date.now())
+    console.log('updatedtask après changment : ', updatedTask)
+
+    console.log('currentodos : ', currentTodos)
+
+    const error = utils.writeInFile(dataFile, currentTodos)
+    if (error) {
+        res.status(500).json({
+            status: 500,
+            message: 'Error writing in file'
+        })
+    } else {
+        res.status(200).json({
+            status: 200,
+            message: 'Task updated successfully'
+        })
+    }
+
 }
 
 
